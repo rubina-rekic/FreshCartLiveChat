@@ -34,9 +34,7 @@
         <a href="index.html" class="active">Shop</a>
         <a href="product.html?id=avocado">Featured</a>
       </nav>
-      <button class="cart-btn" type="button">
-        Cart <span>2</span>
-      </button>
+      
     </div>
   </header>
 
@@ -215,9 +213,21 @@
     <p>&copy; 2026 <strong>FreshCart Online Grocery</strong>. Team Alpha: Alem &amp; Rubina. All rights reserved.</p>
   </footer>
 
-  <!-- ================================================================= -->
-  <!-- INFOBIP LIVE CHAT WIDGET KOD ZALIJEPITE TAČNO OVDJE IZNAD </body> -->
-  <!-- ================================================================= -->
+  <!-- INFOBIP LIVE CHAT WIDGET -->
+   <!-- INFOBIP LIVE CHAT WIDGET -->
+  <script>
+    (function(I,n,f,o,b,i,p){
+    I[b]=I[b]||function(){(I[b].q=I[b].q||[]).push(arguments)};
+    I[b].t=1*new Date();i=n.createElement(f);i.async=1;i.src=o;
+    p=n.getElementsByTagName(f)[0];p.parentNode.insertBefore(i,p)})
+    (window,document,'script','https://livechat.infobip.com/widget.js','liveChat');
 
+    liveChat('init', '490c7145-da4c-435f-8273-47b45f654d92');
+
+    // Automatski prikaži launcher/widget čim se učita
+    liveChat('onReady', function() {
+      liveChat('show');
+    });
+  </script>
 </body>
 </html>

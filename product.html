@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Organic Hass Avocado - FreshCart</title>
+  <title id="page-title">Product Details - FreshCart</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,22 +32,20 @@
       <nav>
         <a href="index.html">← Back to Shop</a>
       </nav>
-      <button class="cart-btn" type="button">
-        Cart <span>2</span>
-      </button>
+      
     </div>
   </header>
 
   <main>
     <div class="detail-layout">
       <div class="detail-img">
-        <img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80" alt="Fresh Organic Hass Avocado">
+        <img id="p-img" src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80" alt="Product Image">
       </div>
       <div class="detail-info">
-        <span class="product-tag">Organic &amp; Fresh</span>
-        <h1>Fresh Organic Hass Avocado</h1>
-        <div class="detail-price">$1.80 / pc</div>
-        <p class="detail-desc">
+        <span class="product-tag" id="p-tag">Organic &amp; Fresh</span>
+        <h1 id="p-name">Fresh Organic Hass Avocado</h1>
+        <div class="detail-price" id="p-price">$1.80 / pc</div>
+        <p class="detail-desc" id="p-desc">
           Premium ready-to-eat Hass avocados, rich in healthy fats with a smooth, creamy texture. Ideal for morning toasts, fresh salads, and guacamole. Delivered fresh same-day via FreshCart express courier.
         </p>
         <button class="cart-btn" type="button" style="padding: 12px 28px; font-size: 15px;">
@@ -61,9 +59,123 @@
     <p>&copy; 2026 <strong>FreshCart Online Grocery</strong>. Team Alpha: Alem &amp; Rubina. All rights reserved.</p>
   </footer>
 
-  <!-- ============================================================ -->
-  <!-- INFOBIP LIVE CHAT WIDGET SNIPPET GOES HERE                   -->
-  <!-- ============================================================ -->
+  <!-- Dynamic Product Loader Script -->
+  <script>
+    const productsData = {
+      avocado: {
+        name: "Fresh Organic Hass Avocado",
+        tag: "Organic & Local",
+        price: "$1.80 / pc",
+        desc: "Premium ready-to-eat Hass avocados, rich in healthy unsaturated fats with a smooth, velvety texture. Perfect for morning avocado toasts, salads, and freshly made guacamole.",
+        img: "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=800&q=80"
+      },
+      apple: {
+        name: "Crisp Gala Apples",
+        tag: "Fresh Fruit",
+        price: "$2.20 / kg",
+        desc: "Naturally sweet and crunchy Gala apples picked at peak ripeness. Great as a healthy snack for work or school, or baked into delicious homemade pies.",
+        img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=800&q=80"
+      },
+      strawberry: {
+        name: "Sweet Farm Strawberries",
+        tag: "Seasonal Berries",
+        price: "$3.50 / 500g",
+        desc: "Hand-picked, juicy local strawberries bursting with summer flavor. Washed and ready to eat, blend into smoothies, or top over breakfast yogurt.",
+        img: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=800&q=80"
+      },
+      banana: {
+        name: "Organic Fairtrade Bananas",
+        tag: "Tropical Fruit",
+        price: "$1.90 / kg",
+        desc: "Certified fairtrade organic bananas packed with potassium and natural energy. Ripened slowly for optimal sweetness and firmness.",
+        img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80"
+      },
+      broccoli: {
+        name: "Farm Fresh Green Broccoli",
+        tag: "Fresh Greens",
+        price: "$1.75 / 500g",
+        desc: "Crisp green broccoli crowns rich in fiber, vitamin C, and antioxidants. Delicious steamed with olive oil, roasted, or added into vegetable stir-fries.",
+        img: "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=800&q=80"
+      },
+      tomato: {
+        name: "Sweet Red Cherry Tomatoes",
+        tag: "Vine Vegetables",
+        price: "$2.40 / 250g",
+        desc: "Plump, sun-ripened vine cherry tomatoes with an intense sweet flavor. Bursting with freshness, ideal for Mediterranean salads and pasta dishes.",
+        img: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80"
+      },
+      bread: {
+        name: "Artisan Whole Grain Sourdough",
+        tag: "Bakery",
+        price: "$2.50 / loaf",
+        desc: "Baked fresh daily using traditional slow fermentation, wholesome stone-ground grains, and a golden crunchy crust with soft airy crumb.",
+        img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80"
+      },
+      milk: {
+        name: "Organic Whole Milk 3.5%",
+        tag: "Dairy & Eggs",
+        price: "$1.60 / 1L",
+        desc: "Pasteurized fresh whole milk from grass-fed local cows. Wholesome, rich taste perfect with morning coffee, cereal, or baking.",
+        img: "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=80"
+      },
+      orange: {
+        name: "Juicy Valencia Oranges",
+        tag: "Citrus",
+        price: "$2.10 / kg",
+        desc: "Thin-skinned, exceptionally sweet Valencia oranges overflowing with juice and Vitamin C. Ideal for fresh morning squeezes or snacking.",
+        img: "https://images.unsplash.com/photo-1547514701-42782101795e?auto=format&fit=crop&w=800&q=80"
+      },
+      eggs: {
+        name: "Free-Range Brown Eggs",
+        tag: "Free Range",
+        price: "$3.20 / 10pcs",
+        desc: "Grade A large brown eggs from hens free to roam on green pasture. Deep golden yolks and superior taste for your breakfast omelets.",
+        img: "https://images.unsplash.com/photo-1516448620398-c5f44bf9f441?auto=format&fit=crop&w=800&q=80"
+      },
+      blueberries: {
+        name: "Fresh Wild Blueberries",
+        tag: "Superfood",
+        price: "$3.80 / 200g",
+        desc: "Wild harvested sweet blueberries loaded with natural antioxidants. A fantastic topping for breakfast oats, pancakes, or healthy smoothies.",
+        img: "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=800&q=80"
+      },
+      cheese: {
+        name: "Aged Farmhouse Cheddar",
+        tag: "Dairy",
+        price: "$4.20 / 250g",
+        desc: "Matured for 12 months for a sharp, nutty, and savory profile. Pairs wonderfully with artisan crackers, grapes, and fresh sourdough bread.",
+        img: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=800&q=80"
+      }
+    };
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id') || 'avocado';
+    const item = productsData[productId] || productsData['avocado'];
+
+    document.getElementById('p-name').textContent = item.name;
+    document.getElementById('p-tag').textContent = item.tag;
+    document.getElementById('p-price').textContent = item.price;
+    document.getElementById('p-desc').textContent = item.desc;
+    document.getElementById('p-img').src = item.img;
+    document.getElementById('p-img').alt = item.name;
+    document.getElementById('page-title').textContent = `${item.name} - FreshCart`;
+  </script>
+
+  <!-- INFOBIP LIVE CHAT WIDGET -->
+  <script>
+    (function(I,n,f,o,b,i,p){
+    I[b]=I[b]||function(){(I[b].q=I[b].q||[]).push(arguments)};
+    I[b].t=1*new Date();i=n.createElement(f);i.async=1;i.src=o;
+    p=n.getElementsByTagName(f)[0];p.parentNode.insertBefore(i,p)})
+    (window,document,'script','https://livechat.infobip.com/widget.js','liveChat');
+
+    liveChat('init', '490c7145-da4c-435f-8273-47b45f654d92');
+
+    function openLiveChat() {
+      if (window.liveChat) {
+        liveChat('show');
+      }
+    }
+  </script>
 </body>
 </html>
